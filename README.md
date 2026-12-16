@@ -6,7 +6,15 @@
 
 ASFManager 让你在 Apple Silicon Mac 上为 [ArchiSteamFarm（ASF）](https://github.com/JustArchiNET/ArchiSteamFarm) 设置每日游戏计划。例如，为一个 Bot 安排每天 23:00 到次日 01:00 运行两款游戏，另一个 Bot 使用自己的时间表。Bot 是 ASF 中单独管理的账号配置。ASFManager 是独立社区项目，与 Valve、Steam 和 ASF 官方无隶属关系。
 
-**0.4.0 为源码发行版，软件界面为简体中文。** 可下载发行页的 Source code (zip) 并解压，或用下方 Git 命令获取代码。需要 Python 3.12 或更高版本。初次体验无需 Steam 账号、API 密钥或 Xcode。
+## [下载 Mac 应用 v0.4.0](https://github.com/styxyyc/ASFManager/releases/download/v0.4.0/ASFManager-0.4.0-macOS-arm64.zip)
+
+**适用 Apple Silicon（M 系列）和 macOS 26 或更高版本，约 53 MiB。** 软件界面为简体中文。无需安装 Chrome 扩展、Python、Xcode 或单独的 ASF。
+
+1. 下载 `ASFManager-0.4.0-macOS-arm64.zip`。发行页的 Source code 是给开发者的源码。
+2. 双击 ZIP 解压，将 `ASFManager.app` 拖到“应用程序”。升级前请备份计划和设置，用 ⌘Q 完全退出旧控制端，等待停止确认。不要同时打开两份应用。
+3. 双击打开。**应用默认进入真实模式**，已有接管计划可能立即运行。新用户请从“管理账号”开始。想先试用可按下方说明从源码启动演示，或在终端运行 `/Applications/ASFManager.app/Contents/MacOS/ASFManager --demo`。
+
+本版使用本机临时签名，未使用 Developer ID 签名或经 Apple 公证。请在[发行页](https://github.com/styxyyc/ASFManager/releases/tag/v0.4.0)核对 ZIP 的 SHA-256。若 macOS 无法验证开发者，请参阅 [Apple 安全打开指南](https://support.apple.com/zh-cn/102445)。来源不明、校验不符或系统报告损坏、有害时请勿运行。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
@@ -33,7 +41,7 @@ ASFManager 让你在 Apple Silicon Mac 上为 [ArchiSteamFarm（ASF）](https://
 
 ## Mac 原生界面
 
-Apple Silicon 上的 macOS 14 及以上版本可使用 SwiftUI 与 AppKit 主窗口。首次打开跟随系统外观，可在“设置”中切换浅色、深色或跟随系统。应用图标外观由系统单独控制。浅色图标为白底蓝环，深色图标为黑底蓝环，支持透明外观的系统还可显示两种透明图标。
+原生窗口的源码目标为 macOS 14 及以上版本，实际系统要求还取决于 Python 和 Qt 版本。本次预编译包需 macOS 26+。Apple Silicon Mac 可使用 SwiftUI 与 AppKit 主窗口。首次打开跟随系统外观，可在“设置”中切换浅色、深色或跟随系统。应用图标外观由系统单独控制。浅色图标为白底蓝环，深色图标为黑底蓝环，支持透明外观的系统还可显示两种透明图标。
 
 - 侧栏整行可点击。账号列表可单独滚动，当前账号有勾选标记。切换账号时保留总览、每日计划或 Steam 账号页。从通用或接入管理中选择账号会回到总览。点击工具栏侧栏按钮可收起或展开列表。
 - 总览优先显示当前和下一时段。时间轴只画已启用的时段，合计时长按每天的计划计算。点击“查看全部”管理暂停的时段。账号暂停自动执行或处于维护状态时，保留时段开关。
@@ -138,7 +146,7 @@ ASFManager 不读取 ASF 的账号配置文件或数据库，不提供密码导�
 
 ## 构建与安装 Mac 应用
 
-仓库不提交预编译应用或 ASF 本体。首次完整构建会下载并校验固定版本的官方 Apple Silicon 压缩包，之后可复用 `build/asf/ASF-osx-arm64.zip`。仅构建原生界面无需下载。请先安装完整的 Xcode 26 或更高版本并选作当前开发工具，再在 Mac 的虚拟环境中执行：
+预编译应用作为发行附件提供，Git 源码不含应用包或 ASF 本体。首次完整构建会下载并校验固定版本的官方 Apple Silicon 压缩包，之后可复用 `build/asf/ASF-osx-arm64.zip`。仅构建原生界面无需下载。请先安装完整的 Xcode 26 或更高版本并选作当前开发工具，再在 Mac 的虚拟环境中执行：
 
 ```sh
 python -m pip install 'pyinstaller>=6.16,<7'
@@ -152,7 +160,7 @@ python tools/install_mac.py
 - 应用默认真实模式，可用 `--demo` 启动演示模式。
 - 更新前请完全退出控制端。安装器会校验旧版“游时”或 ASFManager 的应用标识并备份应用。旧数据目录会迁移至 `~/Library/Application Support/ASFManager/`，旧路径保留兼容链接，确保仅一份计划和控制锁。
 - 首次安装可迁移源码目录的真实计划；已有应用计划和设置不会被覆盖。
-- 构建脚本使用本机临时签名。本版仅在线发布源代码，未提供经 Developer ID 签名或公证的安装包。
+- 构建脚本使用本机临时签名。GitHub 上的预编译应用也使用本机临时签名，未进行 Apple 公证。
 
 ### 合并安装已有 ASF
 

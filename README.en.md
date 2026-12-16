@@ -1,12 +1,22 @@
 # ASFManager
 
-[简体中文](README.md) · **English** · [Download source](https://github.com/styxyyc/ASFManager/releases) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[简体中文](README.md) · **English** · [Releases](https://github.com/styxyyc/ASFManager/releases) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 <img src="asf_controller/assets/asfmanager.png" width="96" alt="ASFManager icon">
 
 ASFManager is a desktop scheduler for [ArchiSteamFarm (ASF)](https://github.com/JustArchiNET/ArchiSteamFarm) on Apple Silicon Macs. A Bot is an account configuration in ASF. Give one Bot a daily slot from 23:00 to 01:00, select two games, and set a different schedule for another Bot. The dashboard shows what you scheduled, what ASF confirmed, and what Steam shows publicly.
 
-**Version 0.4.0 is a source release. The interface is in Simplified Chinese.** The instructions below include the Chinese labels you will see. This independent project is unaffiliated with Valve, Steam or the ASF maintainers.
+**The interface is in Simplified Chinese.** The instructions below include the Chinese labels you will see. This independent project is unaffiliated with Valve, Steam or the ASF maintainers.
+
+## [Download ASFManager v0.4.0 for Mac](https://github.com/styxyyc/ASFManager/releases/download/v0.4.0/ASFManager-0.4.0-macOS-arm64.zip)
+
+**Apple Silicon (M series) · macOS 26 or later · 53 MiB**. No Chrome extension, Python, Xcode or separate ASF installation is required.
+
+1. Download `ASFManager-0.4.0-macOS-arm64.zip`. The Source code archives are for development.
+2. Back up plans and settings before upgrading. Quit the previous controller with Command-Q and wait for stop confirmation. Extract the ZIP and drag `ASFManager.app` into Applications.
+3. Open the app. **It defaults to live mode.** Existing plans may resume immediately. For a demo, run `/Applications/ASFManager.app/Contents/MacOS/ASFManager --demo` in Terminal.
+
+This build is ad hoc signed without a Developer ID signature or Apple notarization. Check the SHA-256 on the [release page](https://github.com/styxyyc/ASFManager/releases/tag/v0.4.0). See [Apple Support](https://support.apple.com/en-us/102445) for first-launch warnings. Do not run a damaged, untrusted or mismatched download.
 
 > [!WARNING]
 > Record your current idle games and card farming preferences before connecting a Bot. ASFManager clears its idle game list outside scheduled hours, when a schedule is disabled or empty, and on normal exit. Card farming stays paused. Previous game and farming settings are not restored. With menu bar mode enabled, closing the window keeps schedules running. Use ⌘Q to quit.
@@ -65,7 +75,7 @@ The optional macOS terminal opens from the selected Bot’s menu. R refreshes st
 
 ## Native Mac window and local builds
 
-The native SwiftUI/AppKit window requires Apple Silicon, macOS 14+ and a build with full Xcode 26+. Run `python tools/build_mac.py --ui-only` and start from source for the native window without bundling ASF. The Qt window is the fallback.
+The native SwiftUI/AppKit source targets Apple Silicon and macOS 14+, with full Xcode 26+ for builds. Python and Qt may require a newer system. The prebuilt ZIP requires macOS 26+. Run `python tools/build_mac.py --ui-only` and start from source for the native window without bundling ASF. The Qt window is the fallback.
 
 Use ⌘1 for Overview, ⌘2 for Daily schedule, ⌘N for a new slot, ⌘, for Settings and ⌃⌘S for the sidebar. In the editor use ⌘F to search, ⌘S to save or Esc to cancel. Settings include appearance and an optional menu bar mode. Click the menu bar icon to reopen the window or right-click to quit.
 
