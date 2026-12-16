@@ -1,6 +1,7 @@
 """无显示器时运行：QT_QPA_PLATFORM=offscreen python tests/gui_smoke.py。"""
 from pathlib import Path
 import tempfile
+from time import monotonic
 
 from PySide6.QtCore import QDateTime, QDate, QTime, Qt
 from PySide6.QtWidgets import QApplication
@@ -12,6 +13,13 @@ from asf_controller.mock import demo_config
 from asf_controller.storage import ConfigStore
 from asf_controller.ui import MainWindow, ScheduleDialog
 from asf_controller.theme import apply_theme
+
+
+def wait_until(predicate, timeout=2):
+    """Keep processing Qt events until the animation ends, even on a busy runner."""
+    deadline = monotonic() + timeout
+    while not predicate() and monotonic() < deadline:
+        QTest.qWait(10)
 
 
 app = QApplication([])
@@ -33,7 +41,7 @@ with tempfile.TemporaryDirectory() as directory:
     for index in (1, 2, 0, 2, 1, 0):
         window.nav_group.buttons()[index].click()
         assert window.pages.currentIndex() == index
-    QTest.qWait(280)
+    wait_until(lambda: window.pages.transition.state() == QAbstractAnimation.State.Stopped)
     assert window.pages.overlay.isHidden()
     assert window.pages.transition.state() == QAbstractAnimation.State.Stopped
     # 点击反馈不阻塞操作，减少动效后连同新生成的计划按钮一起关闭。
@@ -154,7 +162,7 @@ with tempfile.TemporaryDirectory() as directory:
     assert not window.notice.isHidden()
     assert "检查完成" in window.notice.text()
     window.notice.dismiss()
-    QTest.qWait(220)
+    wait_until(window.notice.isHidden)
     assert window.notice.isHidden()
     # 外观切换：即时生效，偏好合并保存到临时数据目录，不覆盖其他字段。
     import os
