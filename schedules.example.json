@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "bots": {
+    "MainBot": {
+      "enabled": true,
+      "schedules": [
+        {
+          "start": "09:00",
+          "end": "11:00",
+          "games": [
+            570
+          ],
+          "enabled": true,
+          "id": "59cd0aaef0204280b61d6343b464925c",
+          "display_game": null
+        },
+        {
+          "start": "23:00",
+          "end": "01:00",
+          "games": [
+            620
+          ],
+          "enabled": true,
+          "id": "80ea2707a77c4d9e83e6df4bca18dfd2",
+          "display_game": null
+        }
+      ]
+    },
+    "LibraryBot": {
+      "enabled": true,
+      "schedules": [
+        {
+          "start": "14:00",
+          "end": "16:30",
+          "games": [
+            400,
+            620
+          ],
+          "enabled": true,
+          "id": "8b68cdabc89a4ba8bee1e89e35325fab",
+          "display_game": null
+        }
+      ]
+    },
+    "OfflineBot": {
+      "enabled": true,
+      "schedules": []
+    }
+  }
+}

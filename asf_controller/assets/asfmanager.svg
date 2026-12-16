@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Standalone rendering for Qt and older systems. Native layers live in packaging/ASFManager.icon. -->
+  <defs>
+    <linearGradient id="porcelain" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4f7fd"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#339ef9"/>
+      <stop offset=".48" stop-color="#3965df"/>
+      <stop offset="1" stop-color="#202f71"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".35" y2="1">
+      <stop stop-color="#fff" stop-opacity=".83"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0a308e" stop-opacity=".28"/>
+    </linearGradient>
+    <path id="base" d="M512 102 H379 C279 102 221 111 168 164 C115 217 102 276 102 379 V645 C102 748 115 807 168 860 C221 913 279 922 379 922 H645 C745 922 803 913 856 860 C909 807 922 748 922 645 V379 C922 276 909 217 856 164 C803 111 745 102 645 102 Z"/>
+    <path id="dial" d="M512 113 A399 399 0 1 0 911 512 A50 50 0 0 0 811 512 A299 299 0 1 1 512 213 A50 50 0 0 0 512 113Z"/>
+    <path id="arm" fill-rule="evenodd" d="M2.85 11.45l3.82 1.59a3.61 3.61 0 0 1 2.14-.69l2.98-4.33a4.82 4.82 0 1 1 4.85 5.18l-4.27 3.07a3.62 3.62 0 0 1-7.15.44l-3.98-1.65a2 2 0 0 1 1.61-3.62ZM13.4 8.4a3.18 3.18 0 1 0 6.36 0 3.18 3.18 0 1 0-6.36 0ZM6.3 17.14a2.75 2.75 0 1 0 1.4-3.69l1.95.81a1.88 1.88 0 1 1-1.44 3.47Z"/>
+    <g id="ticks">
+    <rect x="490" y="113" width="44" height="100" rx="22" transform="rotate(23 512 512)"/>
+    <rect x="490" y="113" width="44" height="100" rx="22" transform="rotate(45 512 512)"/>
+    <rect x="490" y="113" width="44" height="100" rx="22" transform="rotate(67 512 512)"/>
+    </g>
+  </defs>
+  <use href="#base" fill="url(#porcelain)" stroke="url(#edge)" stroke-width="7"/>
+  <g transform="translate(102.4 102.4) scale(.8)">
+    <g fill="#1b447a" opacity=".1" transform="translate(0 12)">
+      <use href="#dial"/><use href="#ticks"/>
+    </g>
+    <use href="#dial" fill="url(#blue)"/>
+    <rect fill="#3997fe" x="490" y="113" width="44" height="100" rx="22" transform="rotate(23 512 512)"/>
+    <rect fill="#3b79fc" x="490" y="113" width="44" height="100" rx="22" transform="rotate(45 512 512)"/>
+    <rect fill="#4061ee" x="490" y="113" width="44" height="100" rx="22" transform="rotate(67 512 512)"/>
+    <g transform="translate(274 265) scale(21.5)">
+      <!-- Approximate the native soft shadow on Qt renderers without SVG blur support. -->
+      <g transform="translate(0 .38)" stroke="#123468" fill="#123468" stroke-linejoin="round" fill-rule="evenodd">
+        <use href="#arm" stroke-width="5.2" opacity=".025"/>
+        <use href="#arm" stroke-width="4.2" opacity=".04"/>
+        <use href="#arm" stroke-width="3.4" opacity=".065"/>
+        <use href="#arm" stroke-width="2.8" opacity=".085"/>
+        <use href="#arm" stroke-width="2.2" opacity=".13"/>
+        <use href="#arm" stroke-width="1.7" opacity=".16"/>
+        <use href="#arm" stroke-width="1.2" opacity=".19"/>
+        <use href="#arm" stroke-width=".7" opacity=".24"/>
+      </g>
+      <circle cx="16.58" cy="8.4" r="3.4" fill="#2d4578"/>
+      <circle cx="8.79" cy="15.98" r="2.89" fill="#2d4578"/>
+      <use href="#arm" fill="#fff" fill-rule="evenodd"/>
+      <circle cx="16.58" cy="8.4" r="2.31" fill="#ffbf2e"/>
+    </g>
+  </g>
+</svg>
